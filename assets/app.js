@@ -8,6 +8,8 @@
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-" + view));
     document.querySelectorAll("nav [data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === view));
     $("crumb").textContent = CRUMBS[view];
+    // results panel only where it helps; on Study it could bias ratings
+    document.body.classList.toggle("no-panel", !["home", "explore"].includes(view));
     Synth.stop();
     if (view === "explore") drawCurve();
     if (view === "chords") drawChords();
