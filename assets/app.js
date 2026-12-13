@@ -336,13 +336,16 @@
       <tr><td>your ratings vs. roughness model</td><td>${f(spearman(means, pred))}</td></tr>
       <tr><td>your ratings vs. Malmberg (1918) ranking</td><td>${f(spearman(means, malm))}</td></tr>
       <tr><td>roughness model vs. Malmberg (1918)</td><td>${f(spearman(pred, malm))}</td></tr></tbody>`;
+    // ρ is undefined when every interval got the same mean rating: there is no ordering to compare
+    const flat = Math.max(...means) - Math.min(...means) < 1e-9;
+    $("x-flat").hidden = !flat;
     const pMin = Math.min(...pred), pMax = Math.max(...pred);
     const predScaled = pred.map(p => 1 + (6 * (p - pMin)) / (pMax - pMin || 1));
     const box = $("x-chart");
-    Plot.bars(box, DYADS.map(([name], i) => ({ label: name, value: means[i] })), { yLabel: "mean rating", yMax: 7, bottom: 50 });
+    Plot.bars(box, DYADS.map(([name], i) => ({ label: name, value: means[i] })), { yLabel: "mean rating", yTop: 7, yTicks: 7, bottom: 50 });
     const g = box.querySelector("svg g");
     const vb = box.querySelector("svg").viewBox.baseVal;
-    const H = vb.height - 14 - 50, W = vb.width - 56 - 16, bw = W / DYADS.length, sy = v => H - (v / 7.7) * H;
+    const H = vb.height - 14 - 50, W = vb.width - 56 - 16, bw = W / DYADS.length, sy = v => H - (v / 7) * H;
     const NS = "http://www.w3.org/2000/svg";
     const path = document.createElementNS(NS, "path");
     path.setAttribute("d", predScaled.map((v, i) => `${i ? "L" : "M"}${(i + 0.5) * bw},${sy(v)}`).join(""));

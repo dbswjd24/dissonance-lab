@@ -77,8 +77,9 @@ const Plot = (() => {
   // bars: [{label, value, cls}]
   function bars(container, data, opts = {}) {
     const f = frame(container, { height: opts.height || 300, m: { l: 56, r: 16, t: 14, b: opts.bottom || 70 } });
-    const yMax = (opts.yMax ?? Math.max(...data.map(d => d.value), 1e-9)) * 1.1;
-    const { g, sy } = axes(f, 0, data.length, 0, yMax, { yLabel: opts.yLabel || "" });
+    // yTop: exact axis top (e.g. a 1-7 scale); otherwise pad the largest value by 10%
+    const yMax = opts.yTop ?? (opts.yMax ?? Math.max(...data.map(d => d.value), 1e-9)) * 1.1;
+    const { g, sy } = axes(f, 0, data.length, 0, yMax, { yLabel: opts.yLabel || "", yTicks: opts.yTicks || 5 });
     const bw = f.W / data.length;
     data.forEach((d, i) => {
       const x = i * bw + bw * 0.15;

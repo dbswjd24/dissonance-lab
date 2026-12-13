@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=12">
+  <link rel="stylesheet" href="assets/style.css?v=13">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -206,6 +206,8 @@
       <p>Thanks for taking part. The study asks whether judgments like yours follow from roughness in the ear or from experience with music.
         Below, your average rating for each interval is compared with the roughness model.</p>
       <table class="data" id="x-stats"></table>
+      <p class="small" id="x-flat" hidden>n/a: you gave every interval the same average rating, so there is no ordering to correlate with.
+        Spearman's ρ needs your ratings to rank at least some intervals above others.</p>
       <figure>
         <div id="x-chart"></div>
         <figcaption><b>Fig. 3.</b> Bars: your mean rating per interval. Line: the model's predicted consonance, rescaled to 1–7.
@@ -294,9 +296,9 @@
   </div>
 </div>
 
-<script src="assets/model.js?v=12"></script>
-<script src="assets/audio.js?v=12"></script>
-<script src="assets/plot.js?v=12"></script>
-<script src="assets/app.js?v=12"></script>
+<script src="assets/model.js?v=13"></script>
+<script src="assets/audio.js?v=13"></script>
+<script src="assets/plot.js?v=13"></script>
+<script src="assets/app.js?v=13"></script>
 </body>
 </html>
