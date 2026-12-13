@@ -142,8 +142,9 @@
 
     <div class="step" data-step="consent">
       <p class="stepno">Step 1 of 5 · Information</p>
-      <p>You'll hear two notes played together about two dozen times and rate how pleasant each one sounds on a scale from 1 to 7. It takes about three minutes.
-        There are no right answers. Headphones help but aren't required.</p>
+      <p>You'll hear two notes played at the same time, about two dozen times. After each one, rate how it sounds to you on a scale from 1 to 7:
+        does the pair sound <b>smooth and pleasant</b>, or <b>harsh, clashing, or tense</b>? It takes about three minutes.</p>
+      <p>There are no right answers and you don't need any music background. Go with your gut. Headphones help but aren't required.</p>
       <p>Nothing is sent anywhere. At the end you can download your responses as a file. You can close the page at any point to stop.</p>
       <label class="check"><input type="checkbox" id="s-agree"> I am 18 or older and agree to take part.</label>
       <p><button class="btn" id="s-consent" disabled>Continue</button></p>
@@ -182,11 +183,11 @@
     <div class="step" data-step="trial" hidden>
       <p class="stepno"><span id="x-count"></span></p>
       <div class="progress"><div id="x-bar"></div></div>
-      <p class="small" id="x-practice" hidden>Practice. This trial is not recorded.</p>
+      <p class="small" id="x-practice" hidden>Practice. This trial is not recorded. Use the whole scale: save 1 for the harshest sounds and 7 for the smoothest.</p>
       <p><button class="btn" id="x-replay">Play again</button> <span class="small">(or press R)</span></p>
-      <p class="q">How pleasant was that?</p>
+      <p class="q">How do these two notes sound together?</p>
       <div class="scale" id="x-scale"></div>
-      <div class="ends"><span>1 very unpleasant</span><span>7 very pleasant</span></div>
+      <div class="ends"><span>1 harsh, clashing</span><span>7 smooth, pleasant</span></div>
     </div>
 
     <div class="step" data-step="ready" hidden>
