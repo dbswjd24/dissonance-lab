@@ -1,13 +1,13 @@
 // Additive synthesis with the Web Audio API.
 const Synth = (() => {
-  let ctx = null, master = null;
+  let ctx = null, master = null, volume = 0.6;
   const active = new Set();
 
   function ensure() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain();
-      master.gain.value = 0.25;
+      master.gain.value = 0.42 * volume;
       master.connect(ctx.destination);
     }
     if (ctx.state === "suspended") ctx.resume();
@@ -46,5 +46,11 @@ const Synth = (() => {
     return new Promise(res => setTimeout(res, dur * 1000 + 80));
   }
 
-  return { play, stop, ensure };
+  // 0..1 from the volume slider; 0.6 matches the old fixed level.
+  function setVolume(v) {
+    volume = Math.max(0, Math.min(1, v));
+    if (master) master.gain.setTargetAtTime(0.42 * volume, ctx.currentTime, 0.02);
+  }
+
+  return { play, stop, ensure, setVolume };
 })();

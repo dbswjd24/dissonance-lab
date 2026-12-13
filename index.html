@@ -8,23 +8,53 @@
   <script>
     try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body>
-<header class="wrap masthead">
-  <h1><a href="#" data-go="home">Dissonance Lab</a></h1>
-  <p class="byline">Eileen Hwang · Music Perception &amp; Cognition final project · Fall 2026</p>
-  <nav>
-    <a href="#" data-go="home">Overview</a>
-    <a href="#explore" data-go="explore">Curve</a>
-    <a href="#chords" data-go="chords">Chords</a>
-    <a href="#study" data-go="study">Study</a>
-    <a href="#about" data-go="about">Notes</a>
-    <button class="theme-toggle" id="theme-toggle" type="button"></button>
-  </nav>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-6 5-6s2.5 12 5 12 2.5-12 5-12 2.5 6 5 6"/></symbol>
+  <symbol id="i-chord" viewBox="0 0 24 24"><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="15" r="2.5"/><path d="M9.5 17V5l10-2v12"/></symbol>
+  <symbol id="i-study" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 18V9M10 18V5M15 18v-7M20 18V8"/></symbol>
+</svg>
+<div class="app">
 
-<main class="wrap">
+  <!-- ===================================================== SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" href="#" data-go="home"><svg class="ic"><use href="#i-bars"/></svg>Dissonance Lab</a>
+    <nav>
+      <p class="navlabel">Explore</p>
+      <a href="#" data-go="home"><svg class="ic"><use href="#i-home"/></svg>Overview</a>
+      <a href="#explore" data-go="explore"><svg class="ic"><use href="#i-wave"/></svg>Curve</a>
+      <a href="#chords" data-go="chords"><svg class="ic"><use href="#i-chord"/></svg>Chords</a>
+      <p class="navlabel">Experiment</p>
+      <a href="#study" data-go="study"><svg class="ic"><use href="#i-study"/></svg>Listening study</a>
+      <p class="navlabel">Reference</p>
+      <a href="#about" data-go="about"><svg class="ic"><use href="#i-book"/></svg>Notes</a>
+      <a href="https://github.com/dbswjd24/dissonance-lab" class="ext"><svg class="ic"><use href="#i-code"/></svg>Code</a>
+    </nav>
+    <div class="side-bottom">
+      <button class="theme-toggle" id="theme-toggle" type="button"></button>
+      <button class="cta" data-go="study"><svg class="ic"><use href="#i-study"/></svg>Take the study</button>
+    </div>
+  </aside>
+
+  <!-- ===================================================== MAIN CARD -->
+  <div class="main-card">
+    <div class="topbar">
+      <p class="crumb" id="crumb">Overview</p>
+      <div class="who"><span class="avatar">EH</span><span><b>Eileen Hwang</b><small>Music Perception &amp; Cognition · Fall 2026</small></span></div>
+    </div>
+    <main class="content">
 
   <!-- ===================================================== OVERVIEW -->
   <section id="v-home" class="view active">
@@ -35,17 +65,19 @@
       If that is right, a ratio-simplicity measure should fit listeners better than the roughness model, and the gap should be larger for musicians
       (McDermott, Lehr &amp; Oxenham, 2010; McDermott et al., 2016).</p>
 
+    <h2>Hear the model</h2>
+    <div class="feature">
+      <div class="cover" aria-hidden="true"><svg viewBox="0 0 200 200" id="cover-art"></svg><span>Six intervals,<br>6-harmonic tone</span></div>
+      <ol class="tracks" id="demo-tracks"></ol>
+    </div>
+
     <h2>What's here</h2>
-    <dl class="index">
-      <dt><a href="#explore" data-go="explore">Curve</a></dt>
-      <dd>Roughness of a two-note interval as the upper note slides up an octave. Click the plot to hear any point.</dd>
-      <dt><a href="#chords" data-go="chords">Chords</a></dt>
-      <dd>The same chord with different timbres. Brighter sounds have more partials, so more of them collide.</dd>
-      <dt><a href="#study" data-go="study">Study</a></dt>
-      <dd>A short listening task (about 3 minutes). You rate 12 intervals and see how your ratings line up with the model.</dd>
-      <dt><a href="#about" data-go="about">Notes</a></dt>
-      <dd>Equations, what the model leaves out, and references.</dd>
-    </dl>
+    <div class="tiles">
+      <a class="tile" href="#explore" data-go="explore"><span class="art a1"><svg class="ic big"><use href="#i-wave"/></svg></span><b>Curve</b><small>Roughness as the upper note slides up an octave</small></a>
+      <a class="tile" href="#chords" data-go="chords"><span class="art a2"><svg class="ic big"><use href="#i-chord"/></svg></span><b>Chords</b><small>Same notes, seven timbres</small></a>
+      <a class="tile" href="#study" data-go="study"><span class="art a3"><svg class="ic big"><use href="#i-study"/></svg></span><b>Listening study</b><small>About 3 minutes, 12 intervals</small></a>
+      <a class="tile" href="#about" data-go="about"><span class="art a4"><svg class="ic big"><use href="#i-book"/></svg></span><b>Notes</b><small>Equations and references</small></a>
+    </div>
 
     <p class="aside">Code and analysis scripts are on GitHub: <a href="https://github.com/dbswjd24/dissonance-lab">github.com/dbswjd24/dissonance-lab</a>. The Python version of the model produces the figures used in the paper.</p>
   </section>
@@ -225,12 +257,46 @@
     </ol>
   </section>
 </main>
+  </div>
 
-<footer class="wrap foot">Last updated November 2026.</footer>
+  <!-- ===================================================== SIDE PANEL -->
+  <aside class="panel">
+    <h3>Fit to Malmberg (1918)</h3>
+    <ul class="rows">
+      <li><span class="dot d1">.95</span><span><b>Hutchinson-Knopoff, ERB</b><small>mellow timbre</small></span></li>
+      <li><span class="dot d2">.90</span><span><b>Hutchinson-Knopoff, CB</b><small>6 harmonics</small></span></li>
+      <li><span class="dot d3">.88</span><span><b>Harmonicity (Tenney)</b><small>ratio simplicity</small></span></li>
+      <li><span class="dot d4">.76</span><span><b>Sethares</b><small>6 harmonics</small></span></li>
+      <li><span class="dot d5">.37</span><span><b>Any model</b><small>pure sine tones</small></span></li>
+    </ul>
+    <p class="tiny">Spearman ρ between each model's predicted consonance and Malmberg's ranking of the 12 dyads.</p>
 
-<script src="assets/model.js?v=10"></script>
-<script src="assets/audio.js?v=10"></script>
-<script src="assets/plot.js?v=10"></script>
-<script src="assets/app.js?v=10"></script>
+    <h3>Key sources</h3>
+    <ul class="rows src">
+      <li><span class="dot s1">10</span><span><b>McDermott et al.</b><small>Current Biology, 2010</small></span></li>
+      <li><span class="dot s2">12</span><span><b>Cousineau et al.</b><small>PNAS, 2012</small></span></li>
+      <li><span class="dot s3">16</span><span><b>McDermott et al.</b><small>Nature, 2016</small></span></li>
+      <li><span class="dot s4">65</span><span><b>Plomp &amp; Levelt</b><small>JASA, 1965</small></span></li>
+      <li><span class="dot s5">93</span><span><b>Sethares</b><small>JASA, 1993</small></span></li>
+    </ul>
+    <a class="tiny" href="#about" data-go="about">All references</a>
+  </aside>
+
+  <!-- ===================================================== PLAYER -->
+  <div class="player-bar">
+    <div class="np">
+      <span class="np-art"><svg class="ic"><use href="#i-wave"/></svg></span>
+      <span><b id="np-title">Nothing playing</b><small id="np-sub">Click a curve, chord or interval</small></span>
+    </div>
+    <button class="np-play" id="np-play" type="button" aria-label="Play last sound" disabled><svg class="ic"><use href="#i-play"/></svg></button>
+    <label class="np-vol"><svg class="ic"><use href="#i-vol"/></svg><input id="np-vol" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volume"></label>
+    <div class="np-progress"><div id="np-progress"></div></div>
+  </div>
+</div>
+
+<script src="assets/model.js?v=11"></script>
+<script src="assets/audio.js?v=11"></script>
+<script src="assets/plot.js?v=11"></script>
+<script src="assets/app.js?v=11"></script>
 </body>
 </html>

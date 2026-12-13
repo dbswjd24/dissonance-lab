@@ -7,6 +7,7 @@
   function go(view) {
     document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-" + view));
     document.querySelectorAll("nav [data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === view));
+    $("crumb").textContent = CRUMBS[view];
     Synth.stop();
     if (view === "explore") drawCurve();
     if (view === "chords") drawChords();
@@ -20,12 +21,40 @@
     if (value) sel.value = value;
   };
 
-  // play a spectrum and animate a .player button while it sounds
-  async function playWith(btn, spectrum, dur) {
-    if (btn) btn.classList.add("playing");
+  const CRUMBS = { home: "Overview", explore: "Explore / Dissonance curve", chords: "Explore / Chords and timbre", study: "Experiment / Listening study", about: "Reference / Notes" };
+
+  // ---------------------------------------------------------------- player bar
+  // Every sound goes through here so the bottom bar shows what is playing.
+  // `again` is what the bar's play button does (defaults to replaying the same sound).
+  let playToken = 0, againFn = null;
+  async function sound(spectrum, dur, title, sub, again) {
+    const token = ++playToken;
+    $("np-title").textContent = title;
+    $("np-sub").textContent = sub || "";
+    againFn = again || (() => sound(spectrum, dur, title, sub));
+    $("np-play").disabled = false;
+    $("np-play").classList.add("playing");
+    const bar = $("np-progress");
+    bar.style.transition = "none"; bar.style.width = "0%";
+    void bar.offsetWidth;
+    bar.style.transition = `width ${dur}s linear`; bar.style.width = "100%";
     await Synth.play(spectrum, dur);
+    if (token === playToken) { $("np-play").classList.remove("playing"); bar.style.transition = "none"; bar.style.width = "0%"; }
+  }
+  $("np-play").onclick = () => againFn && againFn();
+  $("np-vol").addEventListener("input", e => Synth.setVolume(+e.target.value));
+  Synth.setVolume(+$("np-vol").value);
+
+  // play a spectrum and animate a button while it sounds
+  async function playWith(btn, spectrum, dur, title = "Study sound", sub = "Listening study", again) {
+    if (btn) btn.classList.add("playing");
+    await sound(spectrum, dur, title, sub, again || (btn ? () => btn.click() : undefined));
     if (btn) btn.classList.remove("playing");
   }
+  const ratioName = x => {
+    const cents = 1200 * Math.log2(x), semis = Math.round(cents / 100);
+    return Math.abs(cents - semis * 100) < 8 && INTERVALS[semis] ? INTERVALS[semis] : `ratio ${x.toFixed(3)}`;
+  };
 
   // ---------------------------------------------------------------- timbres
   const RECIPES = {
@@ -95,7 +124,7 @@
       marks, xTicks, xLabel: "frequency ratio", yLabel: "roughness",
       xFmt: v => v.toFixed(1),
       tip: x => `${x.toFixed(3)}  (${(1200 * Math.log2(x)).toFixed(0)} cents)`,
-      onClick: x => Synth.play(Model.chord([f0, f0 * x], partials), 1.4),
+      onClick: x => sound(Model.chord([f0, f0 * x], partials), 1.4, ratioName(x), `${RECIPES[timbre] ? RECIPES[timbre].short : timbre} · ${Math.round(f0)} Hz`),
     });
 
     const tbl = $("c-minima");
@@ -112,7 +141,7 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `<td>${x.toFixed(3)}</td><td>${cents.toFixed(0)}</td><td>${nr.cents < 12 ? `${nr.p}/${nr.q}` : "–"}</td>` +
           `<td>${INTERVALS[semis] || semis + " semitones"}${Math.abs(off) >= 3 ? ` (${off > 0 ? "+" : ""}${off.toFixed(0)})` : ""}</td><td><a href="#">play</a></td>`;
-        tr.querySelector("a").onclick = e => { e.preventDefault(); Synth.play(Model.chord([f0, f0 * x], partials), 1.4); };
+        tr.querySelector("a").onclick = e => { e.preventDefault(); sound(Model.chord([f0, f0 * x], partials), 1.4, `Minimum at ${x.toFixed(3)}`, ratioName(x)); };
         body.appendChild(tr);
       });
       tbl.appendChild(body);
@@ -150,7 +179,7 @@
     data.forEach((d, i) => {
       const a = document.createElement("a");
       a.href = "#"; a.textContent = RECIPES[d.key].short;
-      a.onclick = e => { e.preventDefault(); Synth.play(Model.chord(freqs, Model.TIMBRES[d.key].partials), 2); };
+      a.onclick = e => { e.preventDefault(); sound(Model.chord(freqs, Model.TIMBRES[d.key].partials), 2, h.notes.value.trim(), RECIPES[d.key].short); };
       if (i) $("h-play").append(" · ");
       $("h-play").appendChild(a);
     });
@@ -188,7 +217,7 @@
 
   // sound check
   $("s-test").onclick = async () => {
-    await playWith($("s-test"), Model.chord([262, 392], Model.TIMBRES[x.timbre.value].partials), 1.5);
+    await playWith($("s-test"), Model.chord([262, 392], Model.TIMBRES[x.timbre.value].partials), 1.5, "Test sound", "Volume check");
     $("s-check").disabled = false;
   };
   $("s-check").onclick = () => startStudy();
@@ -360,6 +389,31 @@
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) { /* storage unavailable */ }
     setThemeLabel();
   });
+
+  // ---------------------------------------------------------------- overview demo
+  (() => {
+    const partials = Model.TIMBRES.complex6.partials, f0 = 262;
+    const demo = [["octave", 12], ["perfect 5th", 7], ["major 3rd", 4], ["tritone", 6], ["major 2nd", 2], ["minor 2nd", 1]];
+    const rough = demo.map(([, s]) => Model.roughness(Model.chord([f0, f0 * 2 ** (s / 12)], partials), "sethares"));
+    const maxR = Math.max(...rough);
+    const ol = $("demo-tracks");
+    demo.forEach(([name, semis], i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="n">${String(i + 1).padStart(2, "0")}</span><span class="pl"><svg class="ic"><use href="#i-play"/></svg></span>` +
+        `<span><b>${name[0].toUpperCase() + name.slice(1)}</b><small>C4 + ${semis} semitone${semis > 1 ? "s" : ""}</small></span>` +
+        `<span class="val">roughness ${(rough[i] / maxR).toFixed(2)}</span>`;
+      li.onclick = () => {
+        ol.querySelectorAll("li").forEach(x => x.classList.toggle("on", x === li));
+        sound(Model.chord([f0, f0 * 2 ** (semis / 12)], partials), 1.4, name[0].toUpperCase() + name.slice(1), "6-harmonic tone · C4");
+      };
+      ol.appendChild(li);
+    });
+    // cover: the 6-harmonic dissonance curve as a small line drawing
+    const { xs, ys } = Model.curve(f0, partials, 1, 2.05, 260, "sethares");
+    const yMax = Math.max(...ys);
+    const pts = xs.map((x, i) => `${(10 + 180 * (x - 1) / 1.05).toFixed(1)},${(150 - 110 * ys[i] / yMax).toFixed(1)}`).join(" ");
+    $("cover-art").innerHTML = `<polyline points="${pts}" fill="none" stroke="var(--line-main)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  })();
 
   // ---------------------------------------------------------------- start
   const initial = location.hash.slice(1);
