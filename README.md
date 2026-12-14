@@ -11,7 +11,8 @@ Dissonance Lab implements the critical-band theory of sensory dissonance
 1. an **interactive website** for exploring dissonance curves, chords, and
    timbre, with a **proposed listening experiment** that saves ratings to CSV,
 2. a **Python analysis pipeline** that tests the model's predictions against
-   empirical consonance data (Malmberg 1918), and
+   a historical consonance ranking (the median across seven studies reported
+   by Malmberg 1918, as summarized by Schwartz et al. 2003, Fig. 6), and
 3. a **simulated-listener analysis** that shows what the proposed experiment
    could detect. **No human participant data were collected or are reported.**
 
@@ -22,8 +23,8 @@ bandwidth, ERB, roughness, orchestration), Unit 6 (Timbre), Unit 2
 
 ## Thesis
 
-> A roughness model's ability to rank intervals depends on timbre: harmonic
-> tones produce it, and pure tones do not. And because roughness and
+> A roughness model's ability to rank intervals depends on timbre: among the
+> timbres tested, tones with full harmonic spectra produce it, and pure tones do not. And because roughness and
 > harmonicity both follow the simple ratios of consonant intervals, a
 > historical consonance ranking like Malmberg's (1918) cannot tell the two
 > accounts apart.
@@ -58,7 +59,7 @@ from the website's *Listening study* tab) in `data/experiment/` and run
 `validate.py` skips any file produced by `simulate.py`, so simulated listeners
 can never be analysed as real ones.
 
-## Results so far (Malmberg 1918 ranking, C4 root)
+## Results so far (historical median ranking, C4 root)
 
 From `results/summary.md` (Spearman ρ between predicted consonance and rank):
 
@@ -74,8 +75,10 @@ From `results/summary.md` (Spearman ρ between predicted consonance and rank):
 Pure-tone models cannot explain the ranking. Harmonic-spectrum models can,
 which supports Plomp & Levelt's claim that consonance between complex tones
 comes from coinciding upper partials. A ratio-simplicity account fits about
-as well, so the data alone cannot separate the bottom-up (roughness) account
-from the top-down or harmonicity account.
+as well, so the data alone cannot separate the roughness account from the
+harmonicity account. Tenney height is a ratio-simplicity proxy for harmonicity,
+not a model of hearing or of learned preference, and harmonicity preferences
+may reflect both biological predispositions and musical experience.
 
 ## Simulated listeners (not real data)
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dissonance Lab</title>
-  <meta name="description" content="A roughness model of sensory dissonance, tested against Malmberg's (1918) consonance ranking, with a proposed listening study and simulated listeners.">
+  <meta name="description" content="A roughness model of sensory dissonance, tested against a historical consonance ranking, with a proposed listening study and simulated listeners.">
   <script>
     try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
@@ -59,12 +59,13 @@
   <!-- ===================================================== OVERVIEW -->
   <section id="v-home" class="view active">
     <p>Some intervals sound smooth and others sound harsh. One explanation is mechanical. Two partials that land close together on the basilar membrane
-      interfere, and we hear that as roughness (Plomp &amp; Levelt, 1965). The other explanation is learned. We like the intervals our musical culture taught us to like.</p>
-    <p>This site implements the first explanation as a model and tests it against a classic consonance ranking (Malmberg, 1918). My thesis has two parts.
-      First, a roughness model's ability to rank intervals depends on timbre: harmonic tones produce it, and pure tones do not.
-      Second, because roughness and harmonicity both follow the simple ratios of consonant intervals, a ranking like Malmberg's
-      cannot tell the two accounts apart. Separating them takes a different kind of experiment, one that asks listeners about preference
-      and compares musicians with non-musicians (McDermott, Lehr &amp; Oxenham, 2010; McDermott et al., 2016).</p>
+      interfere, and we hear that as roughness (Plomp &amp; Levelt, 1965). The other explanation is harmonicity. We prefer tones that together resemble a single harmonic series, a preference that musical experience may strengthen and that biological predispositions may also shape (McDermott, Lehr, &amp; Oxenham, 2010; Bowling, Purves, &amp; Gill, 2018).</p>
+    <p>This site implements the first explanation as a model and tests it against a historical consonance ranking: the median across seven psychophysical studies reported by Malmberg (1918), as summarized by Schwartz, Howe, and Purves (2003, Fig. 6). My thesis has two parts.
+      First, a roughness model's ability to rank intervals depends on timbre: among the timbres tested, tones with full harmonic spectra produce it, and pure tones do not.
+      Second, because roughness and harmonicity both follow the simple ratios of consonant intervals, a ranking like this one
+      cannot tell the two accounts apart. In Marr's (1982) terms, two different algorithms produce nearly the same input–output behavior.
+      Distinguishing them takes stimuli for which the two accounts make different predictions; comparing musicians with non-musicians may then
+      help clarify the role of experience (McDermott, Lehr, &amp; Oxenham, 2010; McDermott et al., 2016).</p>
     <p>The listening study on this site is that proposed follow-up. No listener data are reported here. Instead, <a href="#about" data-go="about">simulated
       listeners</a> generated from the two models show what such a study could and could not detect.</p>
 
@@ -229,13 +230,16 @@
     <h3>Models</h3>
     <p><b>Sethares (1993).</b> A fit to Plomp and Levelt's curve. For two partials with amplitudes a₁, a₂ and frequency difference Δf,</p>
     <p class="eq">d = min(a₁, a₂) · ( e<sup>−3.51 s Δf</sup> − e<sup>−5.75 s Δf</sup> ),  s = 0.24 / (0.0207 f<sub>min</sub> + 18.96)</p>
-    <p><b>Hutchinson &amp; Knopoff (1978).</b> Roughness peaks at a quarter of a critical band:</p>
+    <p><b>Hutchinson &amp; Knopoff (1978).</b> Roughness peaks at a quarter of a critical band. Each pair is weighted by the product of its amplitudes, normalized by the tone's total energy:</p>
     <p class="eq">g(y) = ( e · 4y · e<sup>−4y</sup> )²,  y = Δf / CB(f̄)</p>
-    <p>CB can be Zwicker and Terhardt's critical bandwidth, 25 + 75(1 + 1.4(f/1000)²)<sup>0.69</sup>, or Glasberg and Moore's ERB,
-      24.7(4.37f/1000 + 1), the formula given in Unit 4.</p>
-    <p><b>Harmonicity baseline.</b> Tenney height, log₂(p·q) for an interval p/q. It isn't a hearing model. It is a simple stand-in for harmonicity:
+    <p>The original model predates the bandwidth formulas used here. This project's two variants use Zwicker and Terhardt's (1980) later critical bandwidth, 25 + 75(1 + 1.4(f/1000)²)<sup>0.69</sup> (H-K CB),
+      or Glasberg and Moore's (1990) ERB, 24.7(4.37f/1000 + 1), the formula given in Unit 4 (H-K ERB).</p>
+    <p><b>Harmonicity baseline.</b> Tenney height, log₂(p·q) for an interval p/q, the harmonic distance from Tenney's (1993) theory of harmonic space. It is a ratio-simplicity proxy for harmonicity, not a model of hearing or of learned preference:
       intervals with simpler ratios share more harmonics, so together they sound more like a single harmonic tone. McDermott, Lehr and Oxenham (2010) and
       Cousineau, McDermott and Peretz (2012) found that harmonicity predicts consonance preferences better than beating does.</p>
+    <p><b>Benchmark.</b> The ranking used throughout is the median across the seven psychophysical studies reported by Malmberg (1918), as
+      summarized by Schwartz, Howe, and Purves (2003, Fig. 6). It is not a single experiment. Malmberg's own experiments presented every pair of
+      intervals on a piano and on tuning forks to musically trained listeners, who judged smoothness, purity, and blending (Schellenberg &amp; Trehub, 1994).</p>
 
     <h3>What the model doesn't include</h3>
     <ul>
@@ -256,7 +260,7 @@
       <tr><td>Simulated power, 15 listeners per group</td><td>77%</td><td>87%</td></tr>
       <tr><td>Listeners per group for about 90% power</td><td>20</td><td>15–20</td></tr>
     </table>
-    <p class="small">With harmonic tones the two models rank the intervals almost the same way, so a ranking task mostly can't tell them apart.
+    <p class="small">With harmonic tones the two models show strong rank agreement (Spearman ρ = .87), though their predicted values agree less closely (Pearson r = .53), so a ranking task mostly can't tell them apart.
       The tritone is the main exception. Pure tones decouple the models, because roughness vanishes beyond the critical band (Plomp &amp; Levelt, 1965).
       These results depend on assumed noise and weights; see <code>results/simulation/simulation_summary.md</code> and the rank-based sensitivity check.
       Figures: <a href="results/simulation/fig6_model_overlap.png">model overlap</a>, <a href="results/simulation/fig7_simulated_studies.png">simulated studies</a>,
@@ -264,20 +268,25 @@
 
     <h3>References</h3>
     <ol class="refs">
-      <li>Bidelman, G. M., &amp; Krishnan, A. (2009). Neural correlates of consonance, dissonance, and the hierarchy of musical pitch in the human brainstem. <i>Journal of Neuroscience, 29</i>(42), 13165–13171.</li>
-      <li>Bowling, D. L., Purves, D., &amp; Gill, K. Z. (2018). Vocal similarity predicts the relative attraction of musical chords. <i>PNAS, 115</i>(1), 216–221.</li>
-      <li>Cousineau, M., McDermott, J. H., &amp; Peretz, I. (2012). The basis of musical consonance as revealed by congenital amusia. <i>PNAS, 109</i>(48), 19858–19863.</li>
-      <li>Glasberg, B. R., &amp; Moore, B. C. J. (1990). Derivation of auditory filter shapes from notched-noise data. <i>Hearing Research, 47</i>, 103–138.</li>
-      <li>Hutchinson, W., &amp; Knopoff, L. (1978). The acoustic component of Western consonance. <i>Interface, 7</i>, 1–29.</li>
-      <li>Kameoka, A., &amp; Kuriyagawa, M. (1969). Consonance theory, parts I and II. <i>JASA, 45</i>, 1451–1469.</li>
-      <li>Malmberg, C. F. (1918). The perception of consonance and dissonance. <i>Psychological Monographs, 25</i>, 93–133.</li>
-      <li>McDermott, J. H., Lehr, A. J., &amp; Oxenham, A. J. (2010). Individual differences reveal the basis of consonance. <i>Current Biology, 20</i>(11), 1035–1041.</li>
-      <li>McDermott, J. H., Schultz, A. F., Undurraga, E. A., &amp; Godoy, R. A. (2016). Indifference to dissonance in native Amazonians reveals cultural variation in music perception. <i>Nature, 535</i>, 547–550.</li>
-      <li>Plomp, R., &amp; Levelt, W. J. M. (1965). Tonal consonance and critical bandwidth. <i>JASA, 38</i>, 548–560.</li>
-      <li>Sethares, W. A. (1993). Local consonance and the relationship between timbre and scale. <i>JASA, 94</i>, 1218–1228.</li>
-      <li>Sethares, W. A. (2005). <i>Tuning, Timbre, Spectrum, Scale</i> (2nd ed.). Springer.</li>
-      <li>Terhardt, E. (1974). Pitch, consonance, and harmony. <i>JASA, 55</i>, 1061–1069.</li>
-      <li>Zwicker, E., &amp; Terhardt, E. (1980). Analytical expressions for critical-band rate and critical bandwidth. <i>JASA, 68</i>, 1523–1525.</li>
+      <li>Bidelman, G. M., &amp; Krishnan, A. (2009). Neural correlates of consonance, dissonance, and the hierarchy of musical pitch in the human brainstem. <i>The Journal of Neuroscience, 29</i>(42), 13165–13171. <a href="https://doi.org/10.1523/JNEUROSCI.3900-09.2009" target="_blank" rel="noopener noreferrer">https://doi.org/10.1523/JNEUROSCI.3900-09.2009</a></li>
+      <li>Bowling, D. L., Purves, D., &amp; Gill, K. Z. (2018). Vocal similarity predicts the relative attraction of musical chords. <i>Proceedings of the National Academy of Sciences, 115</i>(1), 216–221. <a href="https://doi.org/10.1073/pnas.1713206115" target="_blank" rel="noopener noreferrer">https://doi.org/10.1073/pnas.1713206115</a></li>
+      <li>Cousineau, M., McDermott, J. H., &amp; Peretz, I. (2012). The basis of musical consonance as revealed by congenital amusia. <i>Proceedings of the National Academy of Sciences, 109</i>(48), 19858–19863. <a href="https://doi.org/10.1073/pnas.1207989109" target="_blank" rel="noopener noreferrer">https://doi.org/10.1073/pnas.1207989109</a></li>
+      <li>Glasberg, B. R., &amp; Moore, B. C. J. (1990). Derivation of auditory filter shapes from notched-noise data. <i>Hearing Research, 47</i>(1–2), 103–138. <a href="https://doi.org/10.1016/0378-5955(90)90170-T" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/0378-5955(90)90170-T</a></li>
+      <li>Hutchinson, W., &amp; Knopoff, L. (1978). The acoustic component of Western consonance. <i>Interface, 7</i>(1), 1–29. <a href="https://doi.org/10.1080/09298217808570246" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/09298217808570246</a></li>
+      <li>Kameoka, A., &amp; Kuriyagawa, M. (1969a). Consonance theory part I: Consonance of dyads. <i>The Journal of the Acoustical Society of America, 45</i>(6), 1451–1459. <a href="https://doi.org/10.1121/1.1911623" target="_blank" rel="noopener noreferrer">https://doi.org/10.1121/1.1911623</a></li>
+      <li>Kameoka, A., &amp; Kuriyagawa, M. (1969b). Consonance theory part II: Consonance of complex tones and its calculation method. <i>The Journal of the Acoustical Society of America, 45</i>(6), 1460–1469. <a href="https://doi.org/10.1121/1.1911624" target="_blank" rel="noopener noreferrer">https://doi.org/10.1121/1.1911624</a></li>
+      <li>Malmberg, C. F. (1918). The perception of consonance and dissonance. <i>Psychological Monographs, 25</i>(2), 93–133. <a href="https://doi.org/10.1037/h0093119" target="_blank" rel="noopener noreferrer">https://doi.org/10.1037/h0093119</a></li>
+      <li>Marr, D. (1982). <i>Vision: A computational investigation into the human representation and processing of visual information</i>. W. H. Freeman.</li>
+      <li>McDermott, J. H., Lehr, A. J., &amp; Oxenham, A. J. (2010). Individual differences reveal the basis of consonance. <i>Current Biology, 20</i>(11), 1035–1041. <a href="https://doi.org/10.1016/j.cub.2010.04.019" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.cub.2010.04.019</a></li>
+      <li>McDermott, J. H., Schultz, A. F., Undurraga, E. A., &amp; Godoy, R. A. (2016). Indifference to dissonance in native Amazonians reveals cultural variation in music perception. <i>Nature, 535</i>(7613), 547–550. <a href="https://doi.org/10.1038/nature18635" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/nature18635</a></li>
+      <li>Plomp, R., &amp; Levelt, W. J. M. (1965). Tonal consonance and critical bandwidth. <i>The Journal of the Acoustical Society of America, 38</i>(4), 548–560. <a href="https://doi.org/10.1121/1.1909741" target="_blank" rel="noopener noreferrer">https://doi.org/10.1121/1.1909741</a></li>
+      <li>Schellenberg, E. G., &amp; Trehub, S. E. (1994). Frequency ratios and the perception of tone patterns. <i>Psychonomic Bulletin &amp; Review, 1</i>(2), 191–201. <a href="https://doi.org/10.3758/BF03200773" target="_blank" rel="noopener noreferrer">https://doi.org/10.3758/BF03200773</a></li>
+      <li>Schwartz, D. A., Howe, C. Q., &amp; Purves, D. (2003). The statistical structure of human speech sounds predicts musical universals. <i>The Journal of Neuroscience, 23</i>(18), 7160–7168. <a href="https://doi.org/10.1523/JNEUROSCI.23-18-07160.2003" target="_blank" rel="noopener noreferrer">https://doi.org/10.1523/JNEUROSCI.23-18-07160.2003</a></li>
+      <li>Sethares, W. A. (1993). Local consonance and the relationship between timbre and scale. <i>The Journal of the Acoustical Society of America, 94</i>(3), 1218–1228. <a href="https://doi.org/10.1121/1.408175" target="_blank" rel="noopener noreferrer">https://doi.org/10.1121/1.408175</a></li>
+      <li>Sethares, W. A. (2005). <i>Tuning, timbre, spectrum, scale</i> (2nd ed.). Springer. <a href="https://doi.org/10.1007/b138848" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/b138848</a></li>
+      <li>Tenney, J. (1993). John Cage and the theory of harmony. In R. Kostelanetz (Ed.), <i>Writings about John Cage</i> (pp. 136–161). University of Michigan Press.</li>
+      <li>Terhardt, E. (1974). Pitch, consonance, and harmony. <i>The Journal of the Acoustical Society of America, 55</i>(5), 1061–1069. <a href="https://doi.org/10.1121/1.1914648" target="_blank" rel="noopener noreferrer">https://doi.org/10.1121/1.1914648</a></li>
+      <li>Zwicker, E., &amp; Terhardt, E. (1980). Analytical expressions for critical-band rate and critical bandwidth as a function of frequency. <i>The Journal of the Acoustical Society of America, 68</i>(5), 1523–1525. <a href="https://doi.org/10.1121/1.385079" target="_blank" rel="noopener noreferrer">https://doi.org/10.1121/1.385079</a></li>
     </ol>
   </section>
 </main>
@@ -285,7 +294,7 @@
 
   <!-- ===================================================== SIDE PANEL -->
   <aside class="panel">
-    <h3>Fit to Malmberg (1918)</h3>
+    <h3>Fit to historical ranking</h3>
     <ul class="rows">
       <li><span class="dot d1">.95</span><span><b>Hutchinson-Knopoff, ERB</b><small>mellow timbre</small></span></li>
       <li><span class="dot d2">.90</span><span><b>Hutchinson-Knopoff, CB</b><small>6 harmonics</small></span></li>
@@ -293,7 +302,7 @@
       <li><span class="dot d4">.76</span><span><b>Sethares</b><small>6 harmonics</small></span></li>
       <li><span class="dot d5">.37</span><span><b>Any model</b><small>pure sine tones</small></span></li>
     </ul>
-    <p class="tiny">Spearman ρ between each model's predicted consonance and Malmberg's ranking of the 12 dyads.</p>
+    <p class="tiny">Spearman ρ between each model's predicted consonance and the historical median ranking of the 12 dyads (Malmberg, 1918; Schwartz et al., 2003, Fig. 6).</p>
 
     <h3>Key sources</h3>
     <ul class="rows src">

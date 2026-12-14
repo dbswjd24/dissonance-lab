@@ -191,7 +191,7 @@
   const DYADS = [
     ["m2", 1, 12], ["M2", 2, 10], ["m3", 3, 7], ["M3", 4, 4], ["P4", 5, 5], ["TT", 6, 8],
     ["P5", 7, 2], ["m6", 8, 6], ["M6", 9, 3], ["m7", 10, 9], ["M7", 11, 11], ["P8", 12, 1],
-  ]; // [name, semitones, Malmberg 1918 rank]
+  ];  // [name, semitones, historical median rank: studies reported by Malmberg 1918, Schwartz et al. 2003 Fig. 6]
   const x = { timbre: $("x-timbre"), reps: $("x-reps"), pid: $("x-pid"), train: $("x-train") };
   fillSelect(x.timbre, Model.TIMBRES, v => v.label, "sawtooth");
   const answers = { musician: null, phones: null };
@@ -334,8 +334,8 @@
     $("x-stats").innerHTML = `
       <thead><tr><th>comparison</th><th>ρ</th></tr></thead><tbody>
       <tr><td>your ratings vs. roughness model</td><td>${f(spearman(means, pred))}</td></tr>
-      <tr><td>your ratings vs. Malmberg (1918) ranking</td><td>${f(spearman(means, malm))}</td></tr>
-      <tr><td>roughness model vs. Malmberg (1918)</td><td>${f(spearman(pred, malm))}</td></tr></tbody>`;
+      <tr><td>your ratings vs. historical ranking (Malmberg, 1918)</td><td>${f(spearman(means, malm))}</td></tr>
+      <tr><td>roughness model vs. historical ranking (Malmberg, 1918)</td><td>${f(spearman(pred, malm))}</td></tr></tbody>`;
     // ρ is undefined when every interval got the same mean rating: there is no ordering to compare
     const flat = Math.max(...means) - Math.min(...means) < 1e-9;
     $("x-flat").hidden = !flat;
