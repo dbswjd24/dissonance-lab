@@ -12,7 +12,9 @@ Dissonance Lab implements the critical-band theory of sensory dissonance
    timbre, with a **proposed listening experiment** that saves ratings to CSV,
 2. a **Python analysis pipeline** that tests the model's predictions against
    a historical consonance ranking (the median across seven studies reported
-   by Malmberg 1918, as summarized by Schwartz et al. 2003, Fig. 6), and
+   by Malmberg 1918, as plotted by Schwartz et al. 2003, Fig. 6; the twelve
+   values have not been checked against that figure, see
+   `data/empirical/README.md`), and
 3. a **simulated-listener analysis** that shows what the proposed experiment
    could detect. **No human participant data were collected or are reported.**
 

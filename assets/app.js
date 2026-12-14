@@ -191,7 +191,7 @@
   const DYADS = [
     ["m2", 1, 12], ["M2", 2, 10], ["m3", 3, 7], ["M3", 4, 4], ["P4", 5, 5], ["TT", 6, 8],
     ["P5", 7, 2], ["m6", 8, 6], ["M6", 9, 3], ["m7", 10, 9], ["M7", 11, 11], ["P8", 12, 1],
-  ];  // [name, semitones, historical median rank: studies reported by Malmberg 1918, Schwartz et al. 2003 Fig. 6]
+  ];  // [name, semitones, benchmark rank: see data/empirical/README.md for provenance]
   const x = { timbre: $("x-timbre"), reps: $("x-reps"), pid: $("x-pid"), train: $("x-train") };
   fillSelect(x.timbre, Model.TIMBRES, v => v.label, "sawtooth");
   const answers = { musician: null, phones: null };

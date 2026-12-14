@@ -4,13 +4,31 @@
 
 - `just_p`, `just_q`: the just-intonation ratio commonly used to name each
   interval (used for the Tenney-height "simple ratio" baseline).
-- `malmberg_rank`: consonance rank (1 = most consonant) from Malmberg (1918),
-  as summarised in Schwartz, Howe & Purves (2003), Figure 6 (the median across
-  the seven psychophysical studies Malmberg reported), and reproduced in
-  Sethares (2005).
+- `malmberg_rank`: a consonance rank for each dyad (1 = most consonant),
+  intended to be the median ranking across the seven psychophysical studies
+  reported by Malmberg (1918), as plotted in Schwartz, Howe & Purves (2003),
+  Figure 6.
 
-Check these values against the original sources before citing them in the
-paper:
+## Provenance and limitations of `malmberg_rank`
+
+- The twelve values were entered by hand in the project's first commit
+  (ada9c4a, 4 November 2026). No record was kept of how they were read from
+  the source.
+- They have **not** been checked value by value against the plotted medians in
+  Schwartz et al. (2003), Figure 6. Exact correspondence to the published
+  medians is therefore unconfirmed.
+- Partial consistency only: the text of Schwartz et al. (2003) identifies the
+  major second, major seventh and minor second as the least consonant
+  intervals, which matches this file's ranks 10, 11 and 12.
+- The column is a strict ordering 1-12 with no ties. If the published medians
+  contain ties, this file does not preserve them.
+- An earlier version of this note said the ranks are also reproduced in
+  Sethares (2005); that was not verified and has been removed.
+- Every correlation, p-value and figure in `results/` is computed against these
+  values as they stand. They have not been changed, and they should be read
+  with this limitation in mind.
+
+Sources:
 
 - Malmberg, C. F. (1918). The perception of consonance and dissonance.
   *Psychological Monographs, 25*(2), 93-133.

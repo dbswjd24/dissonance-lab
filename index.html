@@ -60,7 +60,7 @@
   <section id="v-home" class="view active">
     <p>Some intervals sound smooth and others sound harsh. One explanation is mechanical. Two partials that land close together on the basilar membrane
       interfere, and we hear that as roughness (Plomp &amp; Levelt, 1965). The other explanation is harmonicity. We prefer tones that together resemble a single harmonic series, a preference that musical experience may strengthen and that biological predispositions may also shape (McDermott, Lehr, &amp; Oxenham, 2010; Bowling, Purves, &amp; Gill, 2018).</p>
-    <p>This site implements the first explanation as a model and tests it against a historical consonance ranking: the median across seven psychophysical studies reported by Malmberg (1918), as summarized by Schwartz, Howe, and Purves (2003, Fig. 6). My thesis has two parts.
+    <p>This site implements the first explanation as a model and tests it against a historical consonance ranking: the median across seven psychophysical studies reported by Malmberg (1918), as plotted by Schwartz, Howe, and Purves (2003, Fig. 6). The ranks used here have not yet been checked value by value against that figure (see <a href="#about" data-go="about">Notes</a>). My thesis has two parts.
       First, a roughness model's ability to rank intervals depends on timbre: among the timbres tested, tones with full harmonic spectra produce it, and pure tones do not.
       Second, because roughness and harmonicity both follow the simple ratios of consonant intervals, a ranking like this one
       cannot tell the two accounts apart. In Marr's (1982) terms, two different algorithms produce nearly the same input–output behavior.
@@ -239,7 +239,11 @@
       Cousineau, McDermott and Peretz (2012) found that harmonicity predicts consonance preferences better than beating does.</p>
     <p><b>Benchmark.</b> The ranking used throughout is the median across the seven psychophysical studies reported by Malmberg (1918), as
       summarized by Schwartz, Howe, and Purves (2003, Fig. 6). It is not a single experiment. Malmberg's own experiments presented every pair of
-      intervals on a piano and on tuning forks to musically trained listeners, who judged smoothness, purity, and blending (Schellenberg &amp; Trehub, 1994).</p>
+      intervals on a piano and on tuning forks to musically trained listeners, who judged smoothness, purity, and blending (Schellenberg &amp; Trehub, 1994).
+      <i>Limitation:</i> the twelve ranks in <code>data/empirical/intervals.csv</code> were entered by hand and have not been checked value by value
+      against the plotted medians in Schwartz et al.'s Figure 6, so their exact correspondence is unconfirmed. Schwartz et al.'s text does agree that the
+      major second, major seventh and minor second are the least consonant (ranks 10–12 here). The file uses a strict 1–12 order, so any tied medians are not
+      preserved. All correlations on this site are computed against these ranks as they stand.</p>
 
     <h3>What the model doesn't include</h3>
     <ul>
@@ -303,7 +307,7 @@
       <li><span class="dot d4">.76</span><span><b>Sethares</b><small>6 harmonics</small></span></li>
       <li><span class="dot d5">.37</span><span><b>Any model</b><small>pure sine tones</small></span></li>
     </ul>
-    <p class="tiny">Spearman ρ between each model's predicted consonance and the historical median ranking of the 12 dyads (Malmberg, 1918; Schwartz et al., 2003, Fig. 6).</p>
+    <p class="tiny">Spearman ρ between each model's predicted consonance and the benchmark ranking of the 12 dyads (Malmberg, 1918; Schwartz et al., 2003, Fig. 6). Benchmark values not yet checked against the figure; see Notes.</p>
 
     <h3>Key sources</h3>
     <ul class="rows src">
