@@ -11,9 +11,9 @@
 
 ## Provenance and limitations of `malmberg_rank`
 
-- The twelve values were entered by hand in the project's first commit
-  (ada9c4a, 4 November 2026). No record was kept of how they were read from
-  the source.
+- The twelve values first appear in the project's initial commit (ada9c4a,
+  4 November 2026). The repository contains no record of how they were
+  obtained from the source.
 - They have **not** been checked value by value against the plotted medians in
   Schwartz et al. (2003), Figure 6. Exact correspondence to the published
   medians is therefore unconfirmed.
