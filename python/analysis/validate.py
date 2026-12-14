@@ -183,8 +183,10 @@ def fig_vs_empirical(rows, scores, target, title, fname, sems=None):
         for xi, yi, n in zip(x, target, names):
             ax.annotate(n, (xi, yi), textcoords="offset points", xytext=(4, 3), fontsize=8)
         lab = "Tenney height (ratio simplicity)" if key[0] == "tenney" else f"{MODEL_LABELS[key[0]]}\n{LABELS[key[1]]}"
-        ax.set_title(f"{lab}\nSpearman rho = {rho:.2f}, p = {p:.3f}", fontsize=9)
-        ax.set_xlabel("predicted consonance (-roughness)")
+        p_txt = "p < .001" if p < 0.001 else f"p = {p:.3f}".replace("0.", ".", 1)
+        ax.set_title(f"{lab}\nSpearman \u03c1 = {rho:.2f}, {p_txt}", fontsize=9)
+        ax.set_xlabel("predicted consonance (\u2212Tenney height)" if key[0] == "tenney"
+                      else "predicted consonance (\u2212roughness)")
     axes[0].set_ylabel(title)
     fig.tight_layout()
     fig.savefig(os.path.join(RESULTS, fname), dpi=150)

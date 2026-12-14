@@ -5,7 +5,8 @@
 - `just_p`, `just_q`: the just-intonation ratio commonly used to name each
   interval (used for the Tenney-height "simple ratio" baseline).
 - `malmberg_rank`: consonance rank (1 = most consonant) from Malmberg (1918),
-  as summarised in Schwartz, Howe & Purves (2003), Figure 1, and reproduced in
+  as summarised in Schwartz, Howe & Purves (2003), Figure 6 (the median across
+  the seven psychophysical studies Malmberg reported), and reproduced in
   Sethares (2005).
 
 Check these values against the original sources before citing them in the
