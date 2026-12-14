@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dissonance Lab</title>
-  <meta name="description" content="A roughness model of sensory dissonance, with a listening study comparing its predictions to listeners.">
+  <meta name="description" content="A roughness model of sensory dissonance, tested against Malmberg's (1918) consonance ranking, with a proposed listening study and simulated listeners.">
   <script>
     try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=13">
+  <link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -60,10 +60,13 @@
   <section id="v-home" class="view active">
     <p>Some intervals sound smooth and others sound harsh. One explanation is mechanical. Two partials that land close together on the basilar membrane
       interfere, and we hear that as roughness (Plomp &amp; Levelt, 1965). The other explanation is learned. We like the intervals our musical culture taught us to like.</p>
-    <p>This site implements the first explanation as a model and tests it against people. My thesis is that roughness predicts the rough
-      ordering of intervals but not listeners' preferences. Preferences should follow harmonicity, which is learned and grows with musical training.
-      If that is right, a ratio-simplicity measure should fit listeners better than the roughness model, and the gap should be larger for musicians
-      (McDermott, Lehr &amp; Oxenham, 2010; McDermott et al., 2016).</p>
+    <p>This site implements the first explanation as a model and tests it against a classic consonance ranking (Malmberg, 1918). My thesis has two parts.
+      First, a roughness model's ability to rank intervals depends on timbre: harmonic tones produce it, and pure tones do not.
+      Second, because roughness and harmonicity both follow the simple ratios of consonant intervals, a ranking like Malmberg's
+      cannot tell the two accounts apart. Separating them takes a different kind of experiment, one that asks listeners about preference
+      and compares musicians with non-musicians (McDermott, Lehr &amp; Oxenham, 2010; McDermott et al., 2016).</p>
+    <p>The listening study on this site is that proposed follow-up. No listener data are reported here. Instead, <a href="#about" data-go="about">simulated
+      listeners</a> generated from the two models show what such a study could and could not detect.</p>
 
     <h2>Hear the model</h2>
     <div class="feature">
@@ -75,7 +78,7 @@
     <div class="tiles">
       <a class="tile" href="#explore" data-go="explore"><span class="art a1"><svg class="ic big"><use href="#i-wave"/></svg></span><b>Curve</b><small>Roughness as the upper note slides up an octave</small></a>
       <a class="tile" href="#chords" data-go="chords"><span class="art a2"><svg class="ic big"><use href="#i-chord"/></svg></span><b>Chords</b><small>Same notes, seven timbres</small></a>
-      <a class="tile" href="#study" data-go="study"><span class="art a3"><svg class="ic big"><use href="#i-study"/></svg></span><b>Listening study</b><small>About 3 minutes, 12 intervals</small></a>
+      <a class="tile" href="#study" data-go="study"><span class="art a3"><svg class="ic big"><use href="#i-study"/></svg></span><b>Listening study</b><small>Proposed follow-up · about 3 minutes</small></a>
       <a class="tile" href="#about" data-go="about"><span class="art a4"><svg class="ic big"><use href="#i-book"/></svg></span><b>Notes</b><small>Equations and references</small></a>
     </div>
 
@@ -139,6 +142,7 @@
   <!-- ===================================================== STUDY -->
   <section id="v-study" class="view">
     <h2>Listening study</h2>
+    <p class="small">This is the experiment proposed as follow-up work. You can try it, but no participant data are collected or reported for the paper.</p>
 
     <div class="step" data-step="consent">
       <p class="stepno">Step 1 of 5 · Information</p>
@@ -237,9 +241,26 @@
     <ul>
       <li>Context: the same dyad in a chord progression versus in isolation.</li>
       <li>Stream segregation (Wright &amp; Bregman), which can mask dissonance between separate voices.</li>
-      <li>Training and enculturation. This is the part the study tries to measure.</li>
+      <li>Training and enculturation. This is what the proposed listening study would measure (see simulated listeners below).</li>
       <li>Loudness, masking, and the ear's frequency response. Amplitudes are used as given.</li>
     </ul>
+
+    <h3>Simulated listeners (not real data)</h3>
+    <p>No human data were collected. To see what the proposed study could detect, <code>python/analysis/simulate.py</code> generates virtual
+      listeners whose ratings are a weighted mix of the roughness model (Hutchinson-Knopoff, ERB) and the harmonicity model, plus noise,
+      using this site's study design: 12 dyads, a 1–7 scale, 2 repetitions, roots A3–F4. Simulated musicians lean on harmonicity (weight 0.7),
+      simulated non-musicians on roughness (0.3). Every number here comes from the models and describes no real person.</p>
+    <table class="data">
+      <tr><th></th><th>Harmonic tones (as on this site)</th><th>Pure tones</th></tr>
+      <tr><td>Agreement between the two models' predicted rankings (Spearman ρ)</td><td>.87</td><td>.27</td></tr>
+      <tr><td>Simulated power, 15 listeners per group</td><td>77%</td><td>87%</td></tr>
+      <tr><td>Listeners per group for about 90% power</td><td>20</td><td>15–20</td></tr>
+    </table>
+    <p class="small">With harmonic tones the two models rank the intervals almost the same way, so a ranking task mostly can't tell them apart.
+      The tritone is the main exception. Pure tones decouple the models, because roughness vanishes beyond the critical band (Plomp &amp; Levelt, 1965).
+      These results depend on assumed noise and weights; see <code>results/simulation/simulation_summary.md</code> and the rank-based sensitivity check.
+      Figures: <a href="results/simulation/fig6_model_overlap.png">model overlap</a>, <a href="results/simulation/fig7_simulated_studies.png">simulated studies</a>,
+      <a href="results/simulation/fig8_power.png">power</a>.</p>
 
     <h3>References</h3>
     <ol class="refs">
@@ -297,9 +318,9 @@
   </div>
 </div>
 
-<script src="assets/model.js?v=13"></script>
-<script src="assets/audio.js?v=13"></script>
-<script src="assets/plot.js?v=13"></script>
-<script src="assets/app.js?v=13"></script>
+<script src="assets/model.js?v=14"></script>
+<script src="assets/audio.js?v=14"></script>
+<script src="assets/plot.js?v=14"></script>
+<script src="assets/app.js?v=14"></script>
 </body>
 </html>

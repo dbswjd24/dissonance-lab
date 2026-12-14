@@ -112,6 +112,12 @@ def load_listener_data(interval_names):
     participants = set()
     for path in files:
         with open(path) as fh:
+            text = fh.read()
+        # Simulated listeners (python/analysis/simulate.py) must never be analysed as people.
+        if "SIMULATED" in text.splitlines()[0].upper() or "\nSIM-" in text or text.startswith("simulated,"):
+            print(f"Skipping {os.path.relpath(path, ROOT)}: it contains simulated listeners, not real data.")
+            continue
+        with open(path) as fh:
             for r in csv.DictReader(fh):
                 if r.get("interval") in ratings and r.get("rating"):
                     ratings[r["interval"]].append(float(r["rating"]))

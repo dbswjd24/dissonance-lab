@@ -1,80 +1,95 @@
-# Paper outline (7-10 pages)
+# Paper outline (7-10 pages, software option)
 
-Working title: **Sensation or learning? A computational test of roughness
-and harmonicity accounts of consonance in musicians and non-musicians**
+Working title: **Sensation or learning? What a roughness model of consonance
+can and cannot show**
 
-**Thesis.** Sensory roughness (Plomp & Levelt, 1965) predicts the broad
-ordering of intervals for complex tones, but it does not explain consonance
-*preference*. Preferences follow harmonicity, which is learned and grows with
-musical exposure. Prediction: a harmonicity measure (Tenney height) will fit
-listener ratings better than the roughness model, and the advantage will be
-larger for musicians than for non-musicians (McDermott, Lehr & Oxenham, 2010;
-Cousineau, McDermott & Peretz, 2012; McDermott et al., 2016).
+Code: put the GitHub repository and the live site links directly under the
+title (rubric requirement).
 
-Code: link the GitHub repository and the live GitHub Pages site here.
+**Thesis.** A roughness model's ability to rank intervals depends on timbre:
+harmonic tones produce it, and pure tones do not. And because roughness and
+harmonicity both follow the simple ratios of consonant intervals, a historical
+consonance ranking like Malmberg's (1918) cannot tell the two accounts apart.
+
+**Say this early (introduction or methods).** The proposal planned a listening
+study comparing musicians and non-musicians. No human data were collected.
+The musician comparison is presented as simulated model predictions and as
+future work.
 
 ## 1. Introduction (about 1 page)
-- Consonance and dissonance from Pythagoras to Helmholtz (Unit 4 history).
-- Two accounts: *sensory* (roughness, bottom-up) and *musical* (top-down,
-  learned). See Terhardt's two-component theory (Unit 4, Unit 2).
-- Research question and the predictions listed in the README.
+- Bottom-up vs. top-down processing; consonance as a test case.
+- Two accounts: sensory roughness (Plomp & Levelt, 1965) vs. learned
+  harmonicity / ratio simplicity (McDermott, Lehr & Oxenham, 2010).
+- Thesis. Marr's three levels as the frame for the paper.
+- One sentence on what changed from the proposal (see above).
 
 ## 2. Background (1.5-2 pages)
-- Basilar membrane as a filter bank. Critical bandwidth and ERB (Glasberg & Moore).
-  Use the Unit 4 ERB formula and the gammatone figure.
-- Beats and roughness (von Békésy, Terhardt). Plomp & Levelt (1965) curve.
-- Extension to complex tones: summing over partial pairs. Kameoka & Kuriyagawa
-  (1969), Hutchinson & Knopoff (1978), Sethares (1993).
-- Timbre and orchestration (Unit 4 *Farben* example; Unit 6 spectral envelope).
-- Limits of a bottom-up account: Wright-Bregman stream segregation,
-  enculturation, the neural coding results (Tramo 2001, McKinney 2003).
+- Basilar membrane, critical bandwidth and ERB (Zwicker & Terhardt, 1980;
+  Glasberg & Moore, 1990).
+- Roughness of pure tones (Plomp & Levelt, 1965) and its extension to complex
+  tones by summing over partials (Kameoka & Kuriyagawa, 1969; Hutchinson &
+  Knopoff, 1978; Sethares, 1993). Timbre dependence (Sethares, 2005).
+- Evidence that preference follows harmonicity, not beating, and depends on
+  training and culture (McDermott et al., 2010; Cousineau, McDermott & Peretz,
+  2012; McDermott et al., 2016; Bowling, Purves & Gill, 2018).
 
-## 3. Methods: the software (2 pages)
-- Model equations: Sethares; H&K with CB vs. ERB. Explain each parameter.
-- Timbres used (table of partials and amplitudes).
-- Implementation: Python (numpy) and JavaScript (Web Audio). Both use the same
-  equations. Link to the repository.
-- Dissonance-curve computation and local-minimum detection.
-- Listening experiment: stimuli (12 ET dyads, randomised root A3-F4, 1.5 s,
-  chosen timbre), 7-point pleasantness scale, randomised order, repetitions,
-  participants (N, musical training).
-- Analysis: Spearman rank correlation with permutation p-values. Tenney height
-  as a ratio-simplicity baseline.
+## 3. Methods (about 2 pages)
+- Model equations: Sethares; H-K with CB vs. ERB. Timbres (table of partials).
+- Harmonicity baseline: Tenney height of the just ratio.
+- Benchmark: Malmberg's (1918) ranking of the 12 dyads. State what tones his
+  listeners heard (check the original).
+- Analysis: Spearman rank correlation with permutation p-values.
+- Simulated listeners (`simulate.py`): generative rule, weights (musicians 0.7,
+  non-musicians 0.3, null 0.5), noise, study design copied from the website,
+  harmonicity-advantage measure, permutation test, power over 5-30 per group.
+  State clearly that these are simulations, and list the assumptions.
 
-## 4. Results (2 pages)
-- Fig 1: dissonance curves for sine, harmonic, and stretched spectra.
-  Where do the minima fall?
-- Fig 2: model vs. Malmberg (1918). Table of rho for every model and timbre.
-- Fig 5: model vs. your listeners (and musicians vs. non-musicians if N allows).
-- Fig 3: register effect. Fig 4: *Farben* orchestration.
+## 4. Results (about 2 pages)
+- **4.1 Models vs. Malmberg** (Fig. 2, correlation table). H-K ERB ρ = .95,
+  H-K CB .90, Tenney .88, Sethares .76.
+- **4.2 Timbre dependence** (Fig. 1, sine-tone row of the table). Pure tones
+  ρ ≈ .37 (n.s.); no minima beyond the critical band; stretched spectra move
+  the minima (Sethares, 2005). Optional: register (Fig. 3), *Farben* (Fig. 4).
+- **4.3 The two accounts nearly coincide** (simulation Fig. 6, no simulation
+  needed). For harmonic tones the two models' rankings agree at ρ = .87; the
+  tritone is the main point of disagreement. For pure tones ρ = .27.
+- **4.4 Simulated study** (Figs. 7-8, labelled SIMULATED). With the site's
+  harmonic tones, about 20 listeners per group give ~90% power; pure tones need
+  fewer. The null scenario stays at ~5% false positives. Report the rank-based
+  sensitivity check.
 
 ## 5. Discussion (1.5-2 pages)
-- What the model gets right: ordering of harmonic dyads, timbre dependence,
-  register.
-- What it gets wrong, and why: e.g. P4 vs. M3/M6 order, the tritone, and
-  pure-tone 7ths that musicians still hear as dissonant (top-down, Unit 4).
-- Roughness vs. ratio-simplicity (Tenney) fit about equally well. What
-  stimuli would tell them apart? Stretched timbres (Sethares) and
-  inharmonic spectra are an ideal test, and the website can produce them.
-- Limits: no masking or loudness weighting, no temporal or context effects,
-  small N.
-- Future work: gammatone or AIM front end, harmonicity models, non-Western
-  listeners, chords in context.
+- Marr: two different algorithms (critical-band interference vs. ratio
+  simplicity) give nearly identical input-output behaviour, so behavioural
+  rankings underdetermine the mechanism. Roughness models also make
+  implementation-level claims (basilar membrane); Tenney height does not.
+- Limits of purely bottom-up models: pure-tone collapse, yet listeners still
+  hear pure-tone sevenths and tritones as dissonant.
+- How the fit relates to McDermott et al. (2010) and Cousineau et al. (2012):
+  they separated roughness from harmonicity with stimuli designed to decouple
+  them; a ranking task like Malmberg's cannot.
 
-## 6. Conclusion (about 0.5 page)
+## 6. Limitations and future work (about 1 page)
+- Model limits: no masking or loudness weighting, no context or streaming.
+- Malmberg: 1918 listeners, small sample, a smoothness/blending judgment.
+- Proposed study: pleasantness ratings (not smoothness), musicians vs.
+  non-musicians, about 20 per group, pure-tone and harmonic conditions.
+  Simulation assumptions (weights, noise) are guesses until real data exist.
 
-## References (peer-reviewed core)
+## 7. Conclusion (about 0.5 page)
+
+## References (peer-reviewed core; check every entry against the original)
 
 1. Plomp, R., & Levelt, W. J. M. (1965). Tonal consonance and critical bandwidth. *JASA, 38*, 548-560.
 2. Sethares, W. A. (1993). Local consonance and the relationship between timbre and scale. *JASA, 94*, 1218-1228.
 3. Hutchinson, W., & Knopoff, L. (1978). The acoustic component of Western consonance. *Interface, 7*, 1-29.
-4. McDermott, J. H., Lehr, A. J., & Oxenham, A. J. (2010). Individual differences reveal the basis of consonance. *Current Biology, 20*(11), 1035-1041. Harmonicity, not beating, predicts preference, and it correlates with years of training. This is the main support for the thesis.
-5. Cousineau, M., McDermott, J. H., & Peretz, I. (2012). The basis of musical consonance as revealed by congenital amusia. *PNAS, 109*(48), 19858-19863. Amusics dislike beating normally but show no consonance preference, which argues against roughness as the basis of preference.
-6. McDermott, J. H., Schultz, A. F., Undurraga, E. A., & Godoy, R. A. (2016). Indifference to dissonance in native Amazonians reveals cultural variation in music perception. *Nature, 535*, 547-550. Evidence for a top-down, cultural account.
-7. Bidelman, G. M., & Krishnan, A. (2009). Neural correlates of consonance, dissonance, and the hierarchy of musical pitch in the human brainstem. *Journal of Neuroscience, 29*(42), 13165-13171. Neural pitch salience correlates with consonance ratings.
-8. Bowling, D. L., Purves, D., & Gill, K. Z. (2018). Vocal similarity predicts the relative attraction of musical chords. *PNAS, 115*(1), 216-221. Proposes an alternative account (similarity to voiced speech).
-9. Malmberg, C. F. (1918). The perception of consonance and dissonance. *Psychological Monographs, 25*, 93-133. Source of the benchmark ranking.
-10. Glasberg, B. R., & Moore, B. C. J. (1990). Derivation of auditory filter shapes from notched-noise data. *Hearing Research, 47*, 103-138.
+4. McDermott, J. H., Lehr, A. J., & Oxenham, A. J. (2010). Individual differences reveal the basis of consonance. *Current Biology, 20*(11), 1035-1041.
+5. Cousineau, M., McDermott, J. H., & Peretz, I. (2012). The basis of musical consonance as revealed by congenital amusia. *PNAS, 109*(48), 19858-19863.
+6. McDermott, J. H., Schultz, A. F., Undurraga, E. A., & Godoy, R. A. (2016). Indifference to dissonance in native Amazonians reveals cultural variation in music perception. *Nature, 535*, 547-550.
+7. Bowling, D. L., Purves, D., & Gill, K. Z. (2018). Vocal similarity predicts the relative attraction of musical chords. *PNAS, 115*(1), 216-221.
+8. Glasberg, B. R., & Moore, B. C. J. (1990). Derivation of auditory filter shapes from notched-noise data. *Hearing Research, 47*, 103-138.
+9. Malmberg, C. F. (1918). The perception of consonance and dissonance. *Psychological Monographs, 25*, 93-133. (Benchmark; don't count toward the five.)
 
-Other: Kameoka & Kuriyagawa 1969; Parncutt 1989; Sethares 2005; Terhardt 1974;
-Zwicker & Terhardt 1980; Wright & Bregman 1987.
+Other: Kameoka & Kuriyagawa 1969; Sethares 2005 (book); Terhardt 1974;
+Zwicker & Terhardt 1980; Wright & Bregman 1987. Format everything in Chicago
+author-date for the final paper.
